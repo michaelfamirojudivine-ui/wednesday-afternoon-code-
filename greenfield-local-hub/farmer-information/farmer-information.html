@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenfield Local Hub | Farmer Information</title>
+  <link rel="stylesheet" href="farmer-information.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+</head>
+<body>
+  <header class="site-header">
+  <nav class="navbar">
+    <div class="logo">
+      <img src="../images/logo.png" alt="Greenfield Local Hub logo" />
+      <span class="logo-text">Greenfield Local Hub</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../dashboard/dasboard.html">Dashboard</a></li>
+      <li><a href="../produce/produce.html">Produce</a></li>
+      <li><a href="../stock-monitoring/stock-monitoring.html">Stock</a></li>
+      <li><a href="../order-info/order-information.html">Orders</a></li>
+      <li><a href="../farmer-information/farmer-information.html">Farmers</a></li>
+      <li><a href="../delivery-schedule/delivery-schedule.html">Schedule</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="../home/index.html" class="logout-btn">Logout</a>
+    </div>
+  </nav>
+</header>
+
+  <main class="farmer-main">
+    <section class="farmer-hero">
+      <div class="hero-text">
+        <h1>Farmer Information</h1>
+        <p>
+          View and manage farmer records, contact details, and linked produce
+          suppliers within the Greenfield Local Hub system.
+        </p>
+      </div>
+
+      <div class="hero-image">
+        <img src="../images/farmer.jpg" alt="Farmer standing in a field" />
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <i class="fa-solid fa-users"></i>
+        <h2>18</h2>
+        <p>Total Farmers</p>
+      </div>
+
+      <div class="summary-card">
+        <i class="fa-solid fa-phone"></i>
+        <h2>15</h2>
+        <p>Active Contacts</p>
+      </div>
+
+      <div class="summary-card">
+        <i class="fa-solid fa-location-dot"></i>
+        <h2>9</h2>
+        <p>Farm Locations</p>
+      </div>
+
+      <div class="summary-card">
+        <i class="fa-solid fa-seedling"></i>
+        <h2>26</h2>
+        <p>Linked Produce Records</p>
+      </div>
+    </section>
+
+    <section class="filter-section">
+      <div class="filter-bar">
+        <div class="filter-select">
+          <i class="fa-solid fa-filter"></i>
+          <select id="locationFilter">
+            <option value="all">All Locations</option>
+            <option value="Calder Field">Calder Field</option>
+            <option value="Green Valley">Green Valley</option>
+            <option value="Oak Farm">Oak Farm</option>
+            <option value="Hilltop Farm">Hilltop Farm</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search by farmer name..." />
+        </div>
+
+        <button id="searchBtn" class="search-btn">Search</button>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div class="table-header">
+        <h2>Farmer Records</h2>
+        <div class="table-actions">
+          <a href="#">Add Farmer</a>
+          <span>·</span>
+          <a href="#">Export</a>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="farmerTable">
+          <thead>
+            <tr>
+              <th>Farmer ID</th>
+              <th>Farmer Name</th>
+              <th>Phone Number</th>
+              <th>Email</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr data-name="Green Oakley Farm" data-location="Calder Field">
+              <td>#501</td>
+              <td class="farmer-cell">
+                <img src="images/farmer1.jpg" alt="Farmer profile" />
+                Green Oakley Farm
+              </td>
+              <td>07888 827277</td>
+              <td>info@greenoakley.co.uk</td>
+              <td>Calder Field</td>
+            </tr>
+
+            <tr data-name="Hilltop Produce" data-location="Hilltop Farm">
+              <td>#502</td>
+              <td class="farmer-cell">
+                <img src="images/farmer2.jpg" alt="Farmer profile" />
+                Hilltop Produce
+              </td>
+              <td>07445 778812</td>
+              <td>hello@hilltopproduce.co.uk</td>
+              <td>Hilltop Farm</td>
+            </tr>
+
+            <tr data-name="Meadow Dairy Co." data-location="Green Valley">
+              <td>#503</td>
+              <td class="farmer-cell">
+                <img src="images/farmer3.jpg" alt="Farmer profile" />
+                Meadow Dairy Co.
+              </td>
+              <td>07332 904122</td>
+              <td>contact@meadowdairy.co.uk</td>
+              <td>Green Valley</td>
+            </tr>
+
+            <tr data-name="Autumn Fields Farm" data-location="Oak Farm">
+              <td>#504</td>
+              <td class="farmer-cell">
+                <img src="images/farmer4.jpg" alt="Farmer profile" />
+                Autumn Fields Farm
+              </td>
+              <td>07566 200918</td>
+              <td>sales@autumnfields.co.uk</td>
+              <td>Oak Farm</td>
+            </tr>
+
+            <tr data-name="Green Valley Growers" data-location="Green Valley">
+              <td>#505</td>
+              <td class="farmer-cell">
+                <img src="images/farmer5.jpg" alt="Farmer profile" />
+                Green Valley Growers
+              </td>
+              <td>07901 882115</td>
+              <td>support@greenvalleygrowers.co.uk</td>
+              <td>Green Valley</td>
+            </tr>
+
+            <tr data-name="Orchard Lane Farm" data-location="Calder Field">
+              <td>#506</td>
+              <td class="farmer-cell">
+                <img src="images/farmer6.jpg" alt="Farmer profile" />
+                Orchard Lane Farm
+              </td>
+              <td>07720 119300</td>
+              <td>info@orchardlane.co.uk</td>
+              <td>Calder Field</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <button>&lt;</button>
+        <button class="active-page">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>Next</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top-links">
+      <a href="../contact/contact.html">Support</a>
+      <a href="../contact/contact.html">Contact us</a>
+      <a href="../privacy/privacy.html">Privacy policy</a>
+      <a href="../terms/terms.html">Terms of service</a>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>1223 455 7890</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>19 Greenfield Lane Countryside CF12 4JA</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>support@glhmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="farmer-information.js"></script>
+</body>
+</html>

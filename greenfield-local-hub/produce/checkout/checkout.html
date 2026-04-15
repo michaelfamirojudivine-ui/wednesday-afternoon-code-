@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenfield Local Hub | Checkout</title>
+  <link rel="stylesheet" href="checkout.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <div class="logo">
+        <img src="../../images/logo.png" alt="Greenfield Local Hub logo" />
+        <span class="logo-text">Greenfield Local Hub</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="../../home/index.html">Home</a></li>
+        <li><a href="../../produce/produce.html">Produce</a></li>
+        <li><a href="../../about/about.html">About</a></li>
+        <li><a href="../../contact/contact.html">Contact</a></li>
+        <li><a href="../../faq/faq.html">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="../../home/index.html" class="login-nav-btn">Log out</a>
+        <a href="./checkout.html" class="basket-btn active-basket">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span id="basketCount">3</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="checkout-main">
+    <section class="checkout-hero">
+      <p class="section-tag">Customer checkout</p>
+      <h1>Review Basket and Place Your Order</h1>
+      <p>
+        Check your selected produce, update quantities, choose collection or delivery,
+        and complete your order through Greenfield Local Hub.
+      </p>
+    </section>
+
+    <section class="checkout-layout">
+      <div class="basket-column">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Basket Items</h2>
+            <p>Review the items before placing your order.</p>
+          </div>
+
+          <div class="basket-list">
+            <article class="basket-item" data-price="1.50">
+              <img src="../../images/carrot.png" alt="Fresh carrots" />
+              <div class="basket-info">
+                <h3>Carrots</h3>
+                <p>Fresh local vegetables from Green Oakley Farm</p>
+                <span class="item-price">£1.50 each</span>
+              </div>
+              <div class="item-controls">
+                <label for="qty1">Qty</label>
+                <input type="number" id="qty1" class="quantity-input" value="2" min="1" />
+                <button class="remove-btn">Remove</button>
+              </div>
+            </article>
+
+            <article class="basket-item" data-price="3.20">
+              <img src="../../images/strawberry.jpg" alt="Fresh strawberries" />
+              <div class="basket-info">
+                <h3>Strawberries</h3>
+                <p>Sweet seasonal fruit from Hilltop Produce</p>
+                <span class="item-price">£3.20 each</span>
+              </div>
+              <div class="item-controls">
+                <label for="qty2">Qty</label>
+                <input type="number" id="qty2" class="quantity-input" value="1" min="1" />
+                <button class="remove-btn">Remove</button>
+              </div>
+            </article>
+
+            <article class="basket-item" data-price="1.20">
+              <img src="../../images/milk.jpg" alt="Fresh milk" />
+              <div class="basket-info">
+                <h3>Milk</h3>
+                <p>Fresh dairy milk supplied by Meadow Dairy Co.</p>
+                <span class="item-price">£1.20 each</span>
+              </div>
+              <div class="item-controls">
+                <label for="qty3">Qty</label>
+                <input type="number" id="qty3" class="quantity-input" value="1" min="1" />
+                <button class="remove-btn">Remove</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Collection or Delivery</h2>
+            <p>Select how you want to receive your order.</p>
+          </div>
+
+          <form id="checkoutForm" class="checkout-form" novalidate>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="deliveryMethod" value="collection" checked />
+                <span>Collection</span>
+              </label>
+
+              <label class="radio-option">
+                <input type="radio" name="deliveryMethod" value="delivery" />
+                <span>Delivery</span>
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email address" />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number" />
+              </div>
+
+              <div class="form-group">
+                <label for="collectionPoint">Collection Point</label>
+                <select id="collectionPoint">
+                  <option value="">Select collection point</option>
+                  <option value="Greenfield Main Hub">Greenfield Main Hub</option>
+                  <option value="North Collection Point">North Collection Point</option>
+                  <option value="Community Market Stand">Community Market Stand</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="address">Delivery Address</label>
+                <input
+                  type="text"
+                  id="address"
+                  placeholder="Enter delivery address if delivery is selected"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="scheduleDate">Preferred Date</label>
+                <input type="date" id="scheduleDate" />
+              </div>
+
+              <div class="form-group">
+                <label for="notes">Order Notes</label>
+                <input type="text" id="notes" placeholder="Any delivery or collection notes" />
+              </div>
+            </div>
+
+            <p id="formMessage" class="form-message"></p>
+          </form>
+        </div>
+      </div>
+
+      <aside class="summary-column">
+        <div class="summary-card">
+          <h2>Order Summary</h2>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">£7.40</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Service fee</span>
+            <span id="serviceFee">£1.50</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery fee</span>
+            <span id="deliveryFee">£0.00</span>
+          </div>
+
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="totalAmount">£8.90</span>
+          </div>
+
+          <button type="submit" form="checkoutForm" class="place-order-btn">
+            Place Order
+          </button>
+
+          <a href="../../produce/produce.html" class="continue-link">Continue shopping</a>
+        </div>
+
+        <div class="summary-card info-card">
+          <h3>Order Information</h3>
+          <p>
+            Customers can place orders for collection or delivery and manage their
+            purchases through the Greenfield Local Hub system.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top-links">
+      <a href="../../about/about.html">Support</a>
+      <a href="../../contact/contact.html">Contact us</a>
+      <a href="../../privacy/privacy.html">Privacy policy</a>
+      <a href="../../terms/terms.html">Terms of service</a>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>1223 455 7890</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>19 Greenfield Lane, Countryside CF12 4JA</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>support@glhmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

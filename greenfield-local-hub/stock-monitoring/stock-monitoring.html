@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenfield Local Hub | Stock Monitoring</title>
+  <link rel="stylesheet" href="stock-monitoring.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+</head>
+<body>
+  <header class="site-header">
+  <nav class="navbar">
+    <div class="logo">
+      <img src="../images/logo.png" alt="Greenfield Local Hub logo" />
+       <span class="logo-text">Greenfield Local Hub</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../dashboard/dasboard.html">Dashboard</a></li>
+      <li><a href="../produce/produce.html">Produce</a></li>
+      <li><a href="../stock-monitoring/stock-monitoring.html">Stock</a></li>
+      <li><a href="../order-info/order-information.html">Orders</a></li>
+      <li><a href="../farmer-information/farmer-information.html">Farmers</a></li>
+      <li><a href="../delivery-schedule/delivery-schedule.html">Schedule</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="../home/index.html" class="login-btn">Logout</a>
+    </div>
+  </nav>
+</header>
+  <main class="stock-main">
+    <section class="stock-hero">
+      <div class="hero-text">
+        <h1>Stock Monitoring</h1>
+        <p>
+          View current stock quantities, reorder levels, and item status for all
+          produce in the Greenfield Local Hub system.
+        </p>
+      </div>
+
+      <div class="hero-image">
+        <img src="../images/fresh produce.jpg" alt="Fresh produce display" />
+      </div>
+    </section>
+
+    <section class="filter-section">
+      <div class="filter-bar">
+        <div class="category-box">
+          <i class="fa-regular fa-calendar"></i>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search..." />
+        </div>
+
+        <button id="searchBtn" class="search-btn">Search</button>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div class="table-wrapper">
+        <table id="stockTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Current Quantity</th>
+              <th>Reorder Level</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr data-name="Tomatoes" data-category="Vegetables">
+              <td class="name-cell">
+                <img src="../images/tomatoes.jpg" alt="Tomatoes" />
+                Tomatoes
+              </td>
+              <td>Vegetables</td>
+              <td><span class="qty-warning">25</span></td>
+              <td><span class="status-out">Out of stock</span></td>
+              <td><button class="action-btn"><i class="fa-solid fa-bars"></i></button></td>
+            </tr>
+
+            <tr data-name="Apples" data-category="Fruits">
+              <td class="name-cell">
+                <img src="../images/apple.jpg" alt="Apples" />
+                Apples
+              </td>
+              <td>Fruits</td>
+              <td><span class="qty-good">150</span></td>
+              <td><span class="status-good">In stock</span></td>
+              <td><button class="action-btn"><i class="fa-solid fa-bars"></i></button></td>
+            </tr>
+
+            <tr data-name="Carrots" data-category="Vegetables">
+              <td class="name-cell">
+                <img src="../images/carrot.png" alt="Carrots" />
+                Carrots
+              </td>
+              <td>Vegetables</td>
+              <td><span class="qty-warning">20</span></td>
+              <td><span class="status-low">Low stock</span></td>
+              <td><button class="action-btn"><i class="fa-solid fa-bars"></i></button></td>
+            </tr>
+
+            <tr data-name="Lettuce" data-category="Vegetables">
+              <td class="name-cell">
+                <img src="../images/lettuce.jpg" alt="Lettuce" />
+                Lettuce
+              </td>
+              <td>Vegetables</td>
+              <td><span class="qty-good">50</span></td>
+              <td><span class="status-good">In stock</span></td>
+              <td><button class="action-btn"><i class="fa-solid fa-bars"></i></button></td>
+            </tr>
+
+            <tr data-name="Strawberries" data-category="Fruits">
+              <td class="name-cell">
+                <img src="../images/strawberry.jpg" alt="Strawberries" />
+                Strawberries
+              </td>
+              <td>Fruits</td>
+              <td><span class="qty-good">45</span></td>
+              <td><span class="status-good">In stock</span></td>
+              <td><button class="action-btn"><i class="fa-solid fa-bars"></i></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button>Next</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top-links">
+      <a href="../contact/contact.html">Support</a>
+      <a href="../contact/contact.html">Contact us</a>
+      <a href="../privacy/privacy.html">Privacy policy</a>
+      <a href="../terms/terms.html">Terms of service</a>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>1223 455 7890</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>19 Greenfield Lane Countryside CF12 4JA</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>support@glhmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="stock-monitoring.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenfield Local Hub | Produce</title>
+  <link rel="stylesheet" href="produce.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+</head>
+<body>
+<header class="site-header">
+  <nav class="navbar">
+
+    <div class="logo">
+      <img src="../images/logo.png" alt="Greenfield Local Hub logo" />
+      <span class="logo-text">Greenfield Local Hub</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../home/index.html">Home</a></li>
+      <li><a href="produce.html" class="active-link">Produce</a></li>
+      <li><a href="../produce/checkout/checkout.html">Checkout</a></li>
+      <li><a href="../customer-dashboard/customer dash.html">My Account</a></li>
+      <li><a href="../about/about.html">About</a></li>
+      <li><a href="../contact/contact.html">Contact</a></li>
+  </ul>
+
+   <div class="nav-actions">
+
+  <a href="checkout/checkout.html" class="basket-btn">
+    <i class="fa-solid fa-basket-shopping"></i>
+    <span id="basketCount">0</span>
+  </a>
+
+  <a href="../login/login.html" class="login-nav-btn">Logout</a>
+
+</div>
+
+  </nav>
+</header>
+  <main>
+    <section class="hero-section">
+      <div class="hero-text">
+        <p class="section-tag">Fresh local produce</p>
+        <h1>Browse Fresh Produce from Local Farmers</h1>
+        <p>
+          Explore seasonal fruit, vegetables, dairy products and other farm goods
+          available through Greenfield Local Hub. Customers can check prices,
+          availability and add produce to their basket.
+        </p>
+      </div>
+    </section>
+
+    <section class="filter-section">
+      <div class="filter-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search produce by name..."
+          />
+        </div>
+
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Vegetables">Vegetables</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Seasonal">Seasonal</option>
+        </select>
+
+        <select id="stockFilter">
+          <option value="all">All Stock Status</option>
+          <option value="In Stock">In Stock</option>
+          <option value="Low Stock">Low Stock</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="produce-section">
+      <div class="section-header">
+        <h2>Available Produce</h2>
+        <p id="resultsText">Showing all produce items</p>
+      </div>
+
+      <div class="produce-grid" id="produceGrid">
+        <article
+          class="produce-card"
+          data-name="Carrots"
+          data-category="Vegetables"
+          data-stock="In Stock"
+        >
+          <img src="../images/carrot.png" alt="Fresh carrots" />
+          <div class="card-content">
+            <span class="category-badge">Vegetables</span>
+            <h3>Carrots</h3>
+            <p class="card-description">
+              Fresh locally grown carrots, ideal for cooking, salads and daily use.
+            </p>
+
+            <div class="product-meta">
+              <p><strong>Farmer:</strong> Green Oakley Farm</p>
+              <p><strong>Storage:</strong> Cold Room A</p>
+              <p><strong>Status:</strong> <span class="status in-stock">In Stock</span></p>
+            </div>
+
+            <div class="card-footer">
+              <div>
+                <p class="price">£1.50</p>
+                <p class="quantity">120 available</p>
+              </div>
+              <button class="add-btn">Add to Basket</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="produce-card"
+          data-name="Strawberries"
+          data-category="Fruits"
+          data-stock="Low Stock"
+        >
+          <img src="../images/strawberry.jpg" alt="Fresh strawberries" />
+          <div class="card-content">
+            <span class="category-badge">Fruits</span>
+            <h3>Strawberries</h3>
+            <p class="card-description">
+              Sweet seasonal strawberries, freshly picked and packed for customers.
+            </p>
+
+            <div class="product-meta">
+              <p><strong>Farmer:</strong> Hilltop Produce</p>
+              <p><strong>Storage:</strong> Chilled Shelf B</p>
+              <p><strong>Status:</strong> <span class="status low-stock">Low Stock</span></p>
+            </div>
+
+            <div class="card-footer">
+              <div>
+                <p class="price">£3.20</p>
+                <p class="quantity">18 available</p>
+              </div>
+              <button class="add-btn">Add to Basket</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="produce-card"
+          data-name="Milk"
+          data-category="Dairy"
+          data-stock="In Stock"
+        >
+          <img src="../images/milk.jpg" alt="Fresh dairy milk" />
+          <div class="card-content">
+            <span class="category-badge">Dairy</span>
+            <h3>Milk</h3>
+            <p class="card-description">
+              Fresh dairy milk supplied by trusted local producers in the area.
+            </p>
+
+            <div class="product-meta">
+              <p><strong>Farmer:</strong> Meadow Dairy Co.</p>
+              <p><strong>Storage:</strong> Refrigerated Unit 2</p>
+              <p><strong>Status:</strong> <span class="status in-stock">In Stock</span></p>
+            </div>
+
+            <div class="card-footer">
+              <div>
+                <p class="price">£1.20</p>
+                <p class="quantity">65 available</p>
+              </div>
+              <button class="add-btn">Add to Basket</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="produce-card"
+          data-name="Pumpkin"
+          data-category="Seasonal"
+          data-stock="In Stock"
+        >
+          <img src="../images/pumpkins.jpg" alt="Seasonal pumpkin" />
+          <div class="card-content">
+            <span class="category-badge">Seasonal</span>
+            <h3>Pumpkin</h3>
+            <p class="card-description">
+              Seasonal pumpkin produce available for collection and local delivery.
+            </p>
+
+            <div class="product-meta">
+              <p><strong>Farmer:</strong> Autumn Fields Farm</p>
+              <p><strong>Storage:</strong> Dry Store C</p>
+              <p><strong>Status:</strong> <span class="status in-stock">In Stock</span></p>
+            </div>
+
+            <div class="card-footer">
+              <div>
+                <p class="price">£4.00</p>
+                <p class="quantity">40 available</p>
+              </div>
+              <button class="add-btn">Add to Basket</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="produce-card"
+          data-name="Spinach"
+          data-category="Vegetables"
+          data-stock="Low Stock"
+        >
+          <img src="../images/spinach.jpg" alt="Fresh spinach" />
+          <div class="card-content">
+            <span class="category-badge">Vegetables</span>
+            <h3>Spinach</h3>
+            <p class="card-description">
+              Leafy spinach harvested recently and stored under chilled conditions.
+            </p>
+
+            <div class="product-meta">
+              <p><strong>Farmer:</strong> Green Valley Growers</p>
+              <p><strong>Storage:</strong> Cold Room B</p>
+              <p><strong>Status:</strong> <span class="status low-stock">Low Stock</span></p>
+            </div>
+
+            <div class="card-footer">
+              <div>
+                <p class="price">£2.10</p>
+                <p class="quantity">12 available</p>
+              </div>
+              <button class="add-btn">Add to Basket</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="produce-card"
+          data-name="Apples"
+          data-category="Fruits"
+          data-stock="In Stock"
+        >
+          <img src="../images/apple.jpg" alt="Fresh apples" />
+          <div class="card-content">
+            <span class="category-badge">Fruits</span>
+            <h3>Apples</h3>
+            <p class="card-description">
+              Crisp local apples packed in fresh batches and ready for purchase.
+            </p>
+
+            <div class="product-meta">
+              <p><strong>Farmer:</strong> Orchard Lane Farm</p>
+              <p><strong>Storage:</strong> Store Shelf 4</p>
+              <p><strong>Status:</strong> <span class="status in-stock">In Stock</span></p>
+            </div>
+
+            <div class="card-footer">
+              <div>
+                <p class="price">£2.80</p>
+                <p class="quantity">85 available</p>
+              </div>
+              <button class="add-btn">Add to Basket</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-message" id="emptyMessage">
+        No produce items match your search or filter.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top-links">
+  <a href="../contact/contact.html">Support</a>
+  <a href="../contact/contact.html">Contact us</a>
+  <a href="../privacy/privacy.html">Privacy policy</a>
+  <a href="../terms/terms.html">Terms of service</a>
+</div>
+    <div class="footer-bottom">
+      <div class="footer-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>1223 455 7890</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>19 Greenfield Lane, Countryside CF12 4JA</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>support@glhmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="produce.js"></script>
+</body>
+</html> do this first produce

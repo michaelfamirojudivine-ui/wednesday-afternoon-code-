@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenfield Local Hub | Order Information</title>
+  <link rel="stylesheet" href="order-information.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+</head>
+<body>
+  <header class="site-header">
+  <nav class="navbar">
+    <div class="logo">
+      <img src="../images/logo.png" alt="Greenfield Local Hub logo" />
+      <span class="logo-text">Greenfield Local Hub</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="../dashboard/dasboard.html">Dashboard</a></li>
+      <li><a href="../produce/produce.html">Produce</a></li>
+      <li><a href="../stock-monitoring/stock-monitoring.html">Stock</a></li>
+      <li><a href="../order-info/order-information.html">Orders</a></li>
+      <li><a href="../farmer-information/farmer-information.html">Farmers</a></li>
+      <li><a href="../delivery-schedule/delivery-schedule.html">Schedule</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="../home/index.html" class="logout-btn">Logout</a>
+    </div>
+  </nav>
+</header>
+
+  <main class="order-main">
+    <section class="order-hero">
+      <div class="hero-text">
+        <h1>Order Information</h1>
+        <p>
+          View, search, and manage customer orders for collection or delivery
+          through the Greenfield Local Hub system.
+        </p>
+      </div>
+
+      <div class="hero-image">
+        <img src="../images/dispatch.jpg" alt="Packed produce orders ready for dispatch" />
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <i class="fa-solid fa-file-invoice"></i>
+        <h2>48</h2>
+        <p>Total Orders</p>
+      </div>
+
+      <div class="summary-card">
+        <i class="fa-solid fa-clock"></i>
+        <h2>11</h2>
+        <p>Pending Orders</p>
+      </div>
+
+      <div class="summary-card">
+        <i class="fa-solid fa-truck"></i>
+        <h2>9</h2>
+        <p>Out for Delivery</p>
+      </div>
+
+      <div class="summary-card">
+        <i class="fa-solid fa-check"></i>
+        <h2>28</h2>
+        <p>Completed Orders</p>
+      </div>
+    </section>
+
+    <section class="filter-section">
+      <div class="filter-bar">
+        <div class="filter-select">
+          <i class="fa-solid fa-filter"></i>
+          <select id="statusFilter">
+            <option value="all">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Collection">Collection</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search by customer or order ID..." />
+        </div>
+
+        <button id="searchBtn" class="search-btn">Search</button>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div class="table-header">
+        <h2>Customer Orders</h2>
+        <div class="table-actions">
+          <a href="#">Export</a>
+          <span>·</span>
+          <a href="#">Share</a>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="orderTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Order Date</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr data-name="#1001 divine" data-status="Pending">
+              <td>#1001</td>
+              <td class="customer-cell">
+                <img src="../images/male.png" alt="Customer avatar" />
+                Divine Michael
+              </td>
+              <td>16/03/2026</td>
+              <td>Collection</td>
+              <td><span class="status pending">Pending</span></td>
+              <td>£24.50</td>
+            </tr>
+
+            <tr data-name="#1002 joel" data-status="Delivery">
+              <td>#1002</td>
+              <td class="customer-cell">
+                <img src="../images/male.png" alt="Customer avatar" />
+                Joel Adams
+              </td>
+              <td>17/03/2026</td>
+              <td>Delivery</td>
+              <td><span class="status delivery">Out for Delivery</span></td>
+              <td>£18.20</td>
+            </tr>
+
+            <tr data-name="#1003 dapo" data-status="Completed">
+              <td>#1003</td>
+              <td class="customer-cell">
+                <img src="../images/male.png" alt="Customer avatar" />
+                Dapo Cole
+              </td>
+              <td>17/03/2026</td>
+              <td>Collection</td>
+              <td><span class="status completed">Completed</span></td>
+              <td>£11.75</td>
+            </tr>
+
+            <tr data-name="#1004 mason" data-status="Collection">
+              <td>#1004</td>
+              <td class="customer-cell">
+                <img src="../images/male.png" alt="Customer avatar" />
+                Mason White
+              </td>
+              <td>18/03/2026</td>
+              <td>Collection</td>
+              <td><span class="status collection">Ready for Collection</span></td>
+              <td>£31.00</td>
+            </tr>
+
+            <tr data-name="#1005 tomi" data-status="Pending">
+              <td>#1005</td>
+              <td class="customer-cell">
+                <img src="../images/male.png" alt="Customer avatar" />
+                Tomi Baker
+              </td>
+              <td>18/03/2026</td>
+              <td>Delivery</td>
+              <td><span class="status pending">Pending</span></td>
+              <td>£27.80</td>
+            </tr>
+
+            <tr data-name="#1006 lois" data-status="Completed">
+              <td>#1006</td>
+              <td class="customer-cell">
+                <img src="../images/woman.png" alt="Customer avatar" />
+                Lois Green
+              </td>
+              <td>19/03/2026</td>
+              <td>Delivery</td>
+              <td><span class="status completed">Completed</span></td>
+              <td>£14.60</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <button>&lt;</button>
+        <button class="active-page">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>Next</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top-links">
+      <a href="../contact/contact.html">Support</a>
+      <a href="../contact/contact.html">Contact us</a>
+      <a href="../privacy/privacy.html">Privacy policy</a>
+      <a href="../terms/terms.html">Terms of service</a>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>1223 455 7890</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>19 Greenfield Lane Countryside CF12 4JA</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>support@glhmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="order-information.js"></script>
+</body>
+</html>

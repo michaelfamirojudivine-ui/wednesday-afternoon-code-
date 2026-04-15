@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenfield Local Hub | Dashboard</title>
+  <link rel="stylesheet" href="dasboard.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+</head>
+<body>
+  <header class="site-header">
+  <nav class="navbar">
+    <div class="logo">
+      <img src="../images/logo.png" alt="Greenfield Local Hub logo" />
+      <span class="logo-text">Greenfield Local Hub</span>
+      </div>
+
+    <ul class="nav-links">
+      <li><a href="../dashboard/dasboard.html">Dashboard</a></li>
+      <li><a href="../produce/produce.html">Produce</a></li>
+      <li><a href="../stock-monitoring/stock-monitoring.html">Stock</a></li>
+      <li><a href="../order-info/order-information.html">Orders</a></li>
+      <li><a href="../farmer-information/farmer-information.html">Farmers</a></li>
+      <li><a href="../delivery-schedule/delivery-schedule.html">Schedule</a></li>
+    </ul>
+
+    <div class="nav-actions">
+        <a href="../home/index.html" class="login-nav-btn">Log out</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="dashboard-top">
+      <div>
+        <h1>Dashboard Page</h1>
+        <p>
+          Manage produce records, monitor orders, and access Greenfield Local Hub
+          management tools.
+        </p>
+      </div>
+
+      <a href="produce-info.html" class="add-produce-btn">Add Produce</a>
+    </section>
+
+    <section class="filter-section">
+      <div class="filter-bar">
+        <div class="filter-select">
+          <i class="fa-solid fa-bars"></i>
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search..." />
+        </div>
+
+        <button class="search-btn" id="searchBtn">Search</button>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div class="table-header">
+        <h2>Recent Orders</h2>
+        <div class="table-actions">
+          <a href="../produce/produce.html">View all produce</a>
+          <span>·</span>
+          <a href="#">Share</a>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="ordersTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Stock Quantity</th>
+              <th>Harvest Date</th>
+              <th>Expiry Date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr data-name="Tomatoes" data-category="Vegetables">
+              <td><i class="fa-solid fa-basket-shopping row-icon"></i> #1</td>
+              <td class="product-cell">
+                <img src="../images/tomatoes.jpg" alt="Tomatoes" />
+                Tomatoes
+              </td>
+              <td><span class="qty-badge">40</span></td>
+              <td>09/03/2024</td>
+              <td>12/04/2024</td>
+            </tr>
+
+            <tr data-name="Apples" data-category="Fruits">
+              <td><i class="fa-solid fa-basket-shopping row-icon"></i> #2</td>
+              <td class="product-cell">
+                <img src="../images/apple.jpg" alt="Apples" />
+                Apples
+              </td>
+              <td><span class="qty-badge">50</span></td>
+              <td>20/09/2024</td>
+              <td>13/10/2024</td>
+            </tr>
+
+            <tr data-name="Carrots" data-category="Vegetables">
+              <td><i class="fa-solid fa-basket-shopping row-icon"></i> #3</td>
+              <td class="product-cell">
+                <img src="../images/carrot.png" alt="Carrots" />
+                Carrots
+              </td>
+              <td><span class="qty-badge">10</span></td>
+              <td>15/08/2024</td>
+              <td>10/09/2024</td>
+            </tr>
+
+            <tr data-name="Broccoli" data-category="Vegetables">
+              <td><i class="fa-solid fa-basket-shopping row-icon"></i> #4</td>
+              <td class="product-cell">
+                <img src="../images/broccoli.png" alt="Broccoli" />
+                Broccoli
+              </td>
+              <td><span class="qty-badge">22</span></td>
+              <td>20/03/2024</td>
+              <td>18/04/2024</td>
+            </tr>
+
+            <tr data-name="Lettuce" data-category="Vegetables">
+              <td><i class="fa-solid fa-basket-shopping row-icon"></i> #5</td>
+              <td class="product-cell">
+                <img src="../images/lettuce.jpg" alt="Lettuce" />
+                Lettuce
+              </td>
+              <td><span class="qty-badge">45</span></td>
+              <td>05/01/2024</td>
+              <td>09/02/2024</td>
+            </tr>
+
+            <tr data-name="Agave" data-category="Fruits">
+              <td><i class="fa-solid fa-basket-shopping row-icon"></i> #6</td>
+              <td class="product-cell">
+                <img src="../images/agave.jpg" alt="Agave" />
+                Agave
+              </td>
+              <td><span class="qty-badge">40</span></td>
+              <td>06/12/2025</td>
+              <td>01/01/2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <button>&lt;</button>
+        <button class="active-page">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button>Next</button>
+      </div>
+    </section>
+
+    <section class="quick-links-section">
+      <h2>Quick Links</h2>
+
+      <div class="quick-links-grid">
+        <a href="../produce/produce.html" class="quick-link-card">
+          <i class="fa-solid fa-box-open"></i>
+          <span>Produce Information</span>
+        </a>
+
+        <a href="../stock-monitoring/stock-monitoring.html" class="quick-link-card">
+          <i class="fa-solid fa-magnifying-glass-chart"></i>
+          <span>Stock Monitoring</span>
+        </a>
+
+        <a href="../order-info/order-information.html" class="quick-link-card">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Order Information</span>
+        </a>
+
+        <a href="../farmer-information/farmer-information.html" class="quick-link-card">
+          <i class="fa-solid fa-users"></i>
+          <span>Farmer Information</span>
+        </a>
+
+        <a href="../delivery-schedule/delivery-schedule.html" class="quick-link-card">
+          <i class="fa-solid fa-truck"></i>
+          <span>Delivery Schedule</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top-links">
+      <a href="../about/about.html">Support</a>
+      <a href="../contact/contact.html">Contact us</a>
+      <a href="../privacy/privacy.html">Privacy policy</a>
+      <a href="../terms/terms.html">Terms of service</a>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>1223 455 7890</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>19 Greenfield Lane Countryside CF12 4JA</span>
+      </div>
+      <div class="footer-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>support@glhmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
